@@ -15,20 +15,18 @@ Membandingkan model tambahan dengan baseline dan kandidat Milestone 1 menggunaka
 | Preprocessing | `StandardScaler` untuk numerik dan `OneHotEncoder` untuk kategorikal di dalam `Pipeline` |
 | Validasi | `RepeatedStratifiedKFold`, 5 fold × 3 pengulangan, `random_state=42` |
 | Metrik | Accuracy, Precision, Recall, F1, dan PR-AUC |
-| Tuning model tambahan | Opsional; jika digunakan, `GridSearchCV` 3-fold dijalankan di dalam setiap fold luar dan memakai `average_precision` |
+| Tuning model tambahan | `GridSearchCV` 3-fold dijalankan di dalam setiap fold luar dan memakai `average_precision` |
 
 Model Milestone 1—baseline mayoritas, Logistic Regression, KNN, Decision Tree, Random Forest, dan HistGradientBoosting—dijalankan ulang sebagai pembanding. Sel reproduksi memeriksa apakah rata-rata metriknya masih dalam toleransi 0,005 dari hasil acuan Milestone 1.
 
-## Model tambahan dan status notebook
+## Model tambahan dan hasil ringkas
 
-Notebook menyediakan dua bagian untuk mengisi model tambahan:
+Notebook menjalankan dua eksperimen model tambahan:
 
-- **M2.2:** model tambahan 1.
-- **M2.3:** model tambahan 2.
+- **LinearSVC**, dengan dan tanpa `class_weight='balanced'`. Keduanya menala `C` pada `[0.01, 0.1, 1, 10]` menggunakan nested cross-validation.
+- **Bernoulli Naive Bayes**, dengan `alpha` ditala pada `[0.1, 0.5, 1.0, 2.0]` menggunakan nested cross-validation.
 
-Pada notebook saat ini, `varian_model_1` dan `varian_model_2` masih berupa dictionary kosong. Artinya, notebook belum menjalankan model tambahan dan tabel yang dihasilkan hanya membandingkan kandidat Milestone 1 sampai kedua bagian tersebut diisi dan notebook dijalankan ulang.
-
-Jika melakukan tuning, parameter yang dipilih dicatat per fold luar. Untuk model yang mendukung `class_weight`, notebook menyarankan membandingkan varian dengan dan tanpa pembobotan kelas. Perubahan model dan alasannya sebaiknya dicatat pada laporan.
+Parameter terbaik dicatat untuk setiap fold luar. Pada hasil yang tersimpan, Random Forest memiliki PR-AUC rata-rata tertinggi di antara model yang dibandingkan (0,663). LinearSVC balanced memperoleh recall tertinggi (0,803), dengan precision 0,511. Hasil ini menunjukkan trade-off antara menangkap lebih banyak pelanggan churn dan ketepatan prediksi; model tambahan tidak harus mengungguli kandidat Milestone 1 agar eksperimennya informatif.
 
 ## Menjalankan notebook
 
@@ -42,16 +40,16 @@ Buka `notebook/milestone2_churn.ipynb` dan jalankan seluruh sel dari atas ke baw
 
 ## Hasil dan artefak
 
-Notebook membuat artefak berikut di folder `results/`:
+Hasil eksperimen yang disertakan di folder [`results/`](results/) adalah:
 
-- `perbandingan_model_milestone2.csv` — tabel metrik rata-rata dan standar deviasi tiap model.
-- `konfigurasi_eksperimen.json` — protokol evaluasi, konfigurasi model, dan parameter tuning terpilih.
+- [`perbandingan_model_milestone2.csv`](results/perbandingan_model_milestone2.csv) — tabel metrik rata-rata dan standar deviasi tiap model.
+- [`konfigurasi_eksperimen.json`](results/konfigurasi_eksperimen.json) — protokol evaluasi, konfigurasi model, dan parameter tuning terpilih.
 
-Folder dan file tersebut dibuat saat notebook dijalankan; hasil yang dihasilkan bisa berbeda jika konfigurasi atau lingkungan pustaka berubah. Periksa artefak setelah eksekusi sebelum mengutip angka pada laporan.
+Notebook akan membuat atau memperbarui file tersebut saat dijalankan dari root repository. Hasil dapat berbeda jika konfigurasi atau versi pustaka berubah; gunakan artefak dari eksekusi yang sama saat mengutip angka dalam laporan.
 
 ## Catatan interpretasi
 
-- Kandidat Milestone 1 dijalankan tanpa tuning, sedangkan tuning model tambahan—jika diaktifkan—menggunakan validasi bersarang. Perbedaan ini perlu disebut saat membandingkan hasil.
+- Kandidat Milestone 1 dijalankan tanpa tuning, sedangkan model tambahan menggunakan validasi bersarang. Perbedaan ini perlu disebut saat membandingkan hasil.
 - PR-AUC menjadi metrik utama karena kelas churn lebih sedikit. Recall dan Precision melengkapi penilaian pada threshold 0,5.
 - Fold pada repeated cross-validation saling berkaitan. Standar deviasi antar-fold bukan interval kepercayaan, dan selisih kecil tidak cukup untuk menyatakan satu model unggul.
 - Laporkan hasil apa adanya, termasuk jika model tambahan tidak mengungguli baseline atau kandidat sebelumnya. Evaluasi ini belum membuktikan generalisasi ke periode baru atau kesiapan operasional.
