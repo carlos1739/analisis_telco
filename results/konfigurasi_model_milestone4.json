@@ -1,0 +1,176 @@
+{
+  "dataset": "Telco Customer Churn",
+  "observations": 7043,
+  "positive_class": "Churn = Yes (1)",
+  "features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges",
+    "TenureGroup",
+    "TotalServices"
+  ],
+  "preprocessing": "StandardScaler + OneHotEncoder(handle_unknown=ignore) inside Pipeline",
+  "outer_validation": "RepeatedStratifiedKFold 5-fold x 2 repeats",
+  "outer_seed": 42,
+  "inner_validation": "StratifiedKFold 3-fold, shuffle=True",
+  "inner_seed": 42,
+  "tuning_metric": "average_precision",
+  "metrics": [
+    "Accuracy",
+    "Precision",
+    "Recall",
+    "F1",
+    "ROC-AUC",
+    "PR-AUC"
+  ],
+  "primary_metric": "PR-AUC (average precision)",
+  "baseline_random_forest": {
+    "n_estimators": 200,
+    "max_depth": 10,
+    "min_samples_leaf": 10,
+    "class_weight": "balanced_subsample",
+    "random_state": 42
+  },
+  "tuned_hist_gradient_boosting": {
+    "parameter_grid": {
+      "model__max_iter": [
+        100,
+        150
+      ],
+      "model__max_leaf_nodes": [
+        15,
+        31
+      ],
+      "model__learning_rate": [
+        0.05
+      ]
+    },
+    "fixed_parameters": {
+      "min_samples_leaf": 30,
+      "l2_regularization": 1.0,
+      "random_state": 42
+    },
+    "best_parameters_per_outer_split": [
+      {
+        "outer_split": 1,
+        "repeat": 1,
+        "fold": 1,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6533353379904526
+      },
+      {
+        "outer_split": 2,
+        "repeat": 1,
+        "fold": 2,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6630252990199362
+      },
+      {
+        "outer_split": 3,
+        "repeat": 1,
+        "fold": 3,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6466781866276646
+      },
+      {
+        "outer_split": 4,
+        "repeat": 1,
+        "fold": 4,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.665666846637777
+      },
+      {
+        "outer_split": 5,
+        "repeat": 1,
+        "fold": 5,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6580675329402547
+      },
+      {
+        "outer_split": 6,
+        "repeat": 2,
+        "fold": 1,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6523476318082514
+      },
+      {
+        "outer_split": 7,
+        "repeat": 2,
+        "fold": 2,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6476827113749298
+      },
+      {
+        "outer_split": 8,
+        "repeat": 2,
+        "fold": 3,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6678880289514315
+      },
+      {
+        "outer_split": 9,
+        "repeat": 2,
+        "fold": 4,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6502539452758157
+      },
+      {
+        "outer_split": 10,
+        "repeat": 2,
+        "fold": 5,
+        "model__learning_rate": 0.05,
+        "model__max_iter": 100,
+        "model__max_leaf_nodes": 15,
+        "inner_best_pr_auc": 0.6642964104576476
+      }
+    ],
+    "class_weight_note": "HGB is run without explicit class weights for compatibility with the supported scikit-learn range; RF uses balanced_subsample."
+  },
+  "library_versions": {
+    "python": "3.11.9",
+    "scikit-learn": "1.7.2",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  },
+  "artifacts": {
+    "summary_csv": "results/perbandingan_model_milestone4.csv",
+    "fold_scores_csv": "results/skor_fold_milestone4.csv",
+    "error_analysis_csv": "results/analisis_error_milestone4.csv",
+    "comparison_plot": "results/perbandingan_model_milestone4.png"
+  }
+}

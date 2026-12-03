@@ -1,8 +1,8 @@
-# README Milestone 1: Prediksi Churn Pelanggan Telekomunikasi
+# Milestone 1: Analisis Awal dan Baseline Prediksi Churn Telco
 
 > Dalam proyek ini, kami mempelajari data pelanggan telekomunikasi untuk melihat pola yang berkaitan dengan churn. Kami memeriksa dan membersihkan data, melakukan EDA, membuat beberapa fitur, lalu membandingkan model klasifikasi awal. Hasilnya masih berupa eksperimen akademik, belum untuk digunakan langsung oleh perusahaan.
 
-Dokumen ini merangkum pekerjaan **Milestone 1**. Untuk eksperimen lanjutan, lihat [README Milestone 2](README_Milestone2.md).
+Dokumen ini merangkum pekerjaan **Milestone 1**. Untuk eksperimen model lanjutan, lihat [Milestone 2: Eksperimen Model Churn Telco](README_Milestone2_Eksperimen_Model_Churn_Telco.md).
 
 [Buka notebook Milestone 1 di Google Colab](https://colab.research.google.com/github/carlos1739/analisis_telco/blob/master/notebook/milestone1_churn.ipynb)
 
@@ -410,8 +410,8 @@ analisis_telco/
 │       └── notebook-analysis.yml
 ├── requirement.txt
 ├── README.md
-├── README_Milestone1.md
-└── README_Milestone2.md
+├── README_Milestone1_Analisis_Churn_Telco.md
+└── README_Milestone2_Eksperimen_Model_Churn_Telco.md
 ```
 
 ---

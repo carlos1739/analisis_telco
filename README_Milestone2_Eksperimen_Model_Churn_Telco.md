@@ -1,6 +1,6 @@
-# Milestone 2: Eksperimen Model Churn Telco
+# Milestone 2: Eksperimen Model dan Validasi Churn Telco
 
-Dokumen ini menjelaskan eksperimen lanjutan pada [`notebook/milestone2_churn.ipynb`](notebook/milestone2_churn.ipynb). Untuk latar belakang proyek, pembersihan data, EDA, dan hasil awal, lihat [README Milestone 1](README_Milestone1.md) dan [`notebook/milestone1_churn.ipynb`](notebook/milestone1_churn.ipynb).
+Dokumen ini menjelaskan eksperimen lanjutan pada [`notebook/milestone2_churn.ipynb`](notebook/milestone2_churn.ipynb). Untuk latar belakang proyek, pembersihan data, EDA, dan hasil awal, lihat [Milestone 1: Analisis Awal dan Baseline Churn Telco](README_Milestone1_Analisis_Churn_Telco.md) dan [`notebook/milestone1_churn.ipynb`](notebook/milestone1_churn.ipynb).
 
 ## Tujuan
 
@@ -30,7 +30,7 @@ Parameter terbaik dicatat untuk setiap fold luar. Pada hasil yang tersimpan, Ran
 
 ## Menjalankan notebook
 
-Ikuti petunjuk instalasi dan penyiapan Python pada [README Milestone 1](README_Milestone1.md#12-menjalankan-notebook), kemudian dari root repositori jalankan:
+Ikuti petunjuk instalasi dan penyiapan Python pada [README Milestone 1](README_Milestone1_Analisis_Churn_Telco.md#12-menjalankan-notebook), kemudian dari root repositori jalankan:
 
 ```powershell
 jupyter lab
